@@ -16,7 +16,7 @@ Write-Host "Building Go clipboard server..." -ForegroundColor Cyan
 Write-Host "→ Windows amd64" -ForegroundColor Yellow
 $env:GOOS = "windows"
 $env:GOARCH = "amd64"
-go build -o "$dist\clipboard-windows-amd64.exe"
+go build -ldflags "-H=windowsgui" -o "$dist\clipboard-windows-amd64.exe"
 
 # -------------------------
 # macOS Intel build
