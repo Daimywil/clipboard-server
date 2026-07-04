@@ -35,6 +35,22 @@ $env:GOARCH = "arm64"
 go build -o "$dist\clipboard-macos-arm64"
 
 # -------------------------
+# Linux amd64 build
+# -------------------------
+Write-Host "→ Linux amd64" -ForegroundColor Yellow
+$env:GOOS = "linux"
+$env:GOARCH = "amd64"
+go build -o "$dist\clipboard-linux-amd64"
+
+# -------------------------
+# Linux arm64 build (optional but recommended)
+# -------------------------
+Write-Host "→ Linux arm64" -ForegroundColor Yellow
+$env:GOOS = "linux"
+$env:GOARCH = "arm64"
+go build -o "$dist\clipboard-linux-arm64"
+
+# -------------------------
 # reset env vars
 # -------------------------
 Remove-Item Env:GOOS -ErrorAction SilentlyContinue

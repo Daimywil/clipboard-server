@@ -9,7 +9,7 @@
 
     <key>ProgramArguments</key>
     <array>
-        <string>/Users/you/clipboard-server</string>
+        <string>/Users/YOUR_USER/clipboard-server</string>
     </array>
 
     <key>RunAtLoad</key>

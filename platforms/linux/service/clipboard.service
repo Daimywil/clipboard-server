@@ -1,0 +1,14 @@
+[Unit]
+Description=Clipboard HTTP Server
+After=network.target
+
+[Service]
+ExecStart=/home/YOUR_USER/clipboard-server
+Restart=always
+RestartSec=2
+
+# optional hardening
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
