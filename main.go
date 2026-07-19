@@ -70,11 +70,58 @@ func handler(w http.ResponseWriter, r *http.Request) {
 }
 
 // -------------------------
+// file clipboard handler
+// -------------------------
+func fileHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodGet {
+		fd, err := getFileFromClipboard()
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusNotFound)
+			return
+		}
+		w.Header().Set("Content-Type", "application/octet-stream")
+		w.Header().Set("X-File-Extension", fd.Extension)
+		w.WriteHeader(http.StatusOK)
+		w.Write(fd.Data)
+		return
+	}
+
+	if r.Method == http.MethodPost {
+		ext := r.URL.Query().Get("ext")
+		if ext == "" {
+			http.Error(w, "missing ?ext= parameter", http.StatusBadRequest)
+			return
+		}
+		if ext[0] != '.' {
+			ext = "." + ext
+		}
+
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+
+		if err := putFileOnClipboard(ext, body); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+
+	w.WriteHeader(http.StatusMethodNotAllowed)
+}
+
+// -------------------------
 // main
 // -------------------------
 func main() {
-	http.HandleFunc("/", handler)
+	cleanupClipboardFiles()
 
-	// no console interaction needed
+	http.HandleFunc("/", handler)
+	http.HandleFunc("/file", fileHandler)
+
 	http.ListenAndServe("127.0.0.1:"+port, nil)
 }
